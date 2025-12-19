@@ -6,8 +6,8 @@ This project is a simplified backend design of an expense sharing application
 similar to Splitwise. The objective is to demonstrate backend system design,
 clean code structure, data modeling, and balance calculation logic.
 
-The solution focuses on **how expenses are split, how balances are tracked,
-and how dues are simplified**, rather than UI or database concerns.
+The solution focuses on how expenses are split, how balances are tracked,
+and how dues are simplified, rather than UI or database concerns.
 
 ---
 
@@ -27,10 +27,10 @@ and how dues are simplified**, rather than UI or database concerns.
 
 ## Technology Stack
 
-- **Language:** Java
-- **Concepts Used:** OOP, Collections, Strategy Pattern
-- **Storage:** In-memory data structures (`HashMap`, `List`)
-- **Frameworks:** None (as per assignment scope)
+- Language: Java
+- Concepts Used: OOP, Collections, Strategy Pattern
+- Storage: In-memory data structures (HashMap, List)
+- Frameworks: None (as per assignment scope)
 
 ---
 
@@ -61,9 +61,6 @@ expense-sharing-app/
 ├── Main.java
 └── README.md
 
-yaml
-Copy code
-
 ---
 
 ## Design Decisions
@@ -71,8 +68,8 @@ Copy code
 ### 1. Strategy Pattern for Expense Splits
 
 Each split type (Equal, Exact, Percentage) is implemented using a separate
-strategy class. This avoids conditional logic and makes the system clean,
-extensible, and easy to maintain.
+strategy class. This avoids conditional logic and keeps the split calculation
+logic clean, extensible, and easy to maintain.
 
 ### 2. Balance Tracking Approach
 
@@ -80,12 +77,8 @@ Balances are stored using a nested map structure:
 
 balances[A][B] = amount
 
-yaml
-Copy code
-
 This means:
-
-> User **B owes User A** the specified amount.
+User **B owes User A** the specified amount.
 
 This structure allows efficient balance updates and simplifies the process
 of calculating net dues.
@@ -151,9 +144,6 @@ Bob owes Charlie : ₹300.00
 === Simplified Balances ===
 Alice owes Charlie : ₹400.00
 Bob owes Charlie : ₹100.00
-
-yaml
-Copy code
 
 ---
 

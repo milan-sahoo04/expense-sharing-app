@@ -1,0 +1,56 @@
+application:
+  name: Expense Sharing Application
+  type: Backend Design
+  inspiration: Splitwise
+
+scope:
+  ui: false
+  database: false
+  api: false
+  storage: in-memory
+
+features:
+  - create_users
+  - create_groups
+  - add_expenses
+  - track_balances
+  - simplify_balances
+  - settle_dues
+
+split_types:
+  equal:
+    description: Expense is divided equally among participants
+  exact:
+    description: Each participant pays an exact specified amount
+  percentage:
+    description: Expense is divided based on percentage shares
+
+balance_tracking:
+  structure: balances[creditor][debtor] = amount
+  meaning: debtor owes creditor the specified amount
+
+simplification_logic:
+  approach:
+    - calculate_net_balance_per_user
+    - identify_creditors_and_debtors
+    - eliminate_intermediate_transactions
+  result: minimum_number_of_transactions
+
+validation:
+  exact_split:
+    rule: sum_of_amounts_must_equal_total
+  percentage_split:
+    rule: sum_of_percentages_must_equal_100
+  negative_values: not_allowed
+
+assumptions:
+  - users_are_unique
+  - single_currency
+  - no_authentication
+  - no_persistence_layer
+
+extensibility:
+  future_support:
+    - rest_api_layer
+    - database_integration
+    - frontend_application
